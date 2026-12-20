@@ -1,0 +1,5 @@
+﻿run_id,params.model,metrics.precision,metrics.recall,metrics.f1,metrics.tp,metrics.fp,metrics.fn,params.dataset_version,params.evaluation,params.source
+1aec57eb3db14ce6a7aaa95c3a23d668,Natasha,0.7554,0.5933,0.6646,1600.0,518.0,1097.0,NEREL-v1.0-flat-v1,micro exact-span; 93 test documents,uploaded notebook: Курсовая_NER_новости.ipynb
+d80d09685fb54dce8b4c2bc9a427fa68,spaCy,0.7339,0.5921,0.6554,1597.0,579.0,1100.0,NEREL-v1.0-flat-v1,micro exact-span; 93 test documents,uploaded notebook: Курсовая_NER_новости.ipynb
+d54fce0810fa4630a715493dabdf92cc,RuBERT-tiny2-finetuned,0.5706,0.6934,0.626,1870.0,1407.0,827.0,NEREL-v1.0-flat-v1,micro exact-span; 93 test documents,uploaded notebook: Курсовая_NER_новости.ipynb
+7b351888f67a4d69a3cfec97c5c4c39b,RuBERT-tiny-news,0.4747,0.5395,0.505,1455.0,1610.0,1242.0,NEREL-v1.0-flat-v1,micro exact-span; 93 test documents,uploaded notebook: Курсовая_NER_новости.ipynb
