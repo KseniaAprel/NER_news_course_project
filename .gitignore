@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+data/
+models/
+mlruns/
+artifacts/*.bin
+artifacts/*.safetensors
+artifacts/*.pt
+*.log
+.DS_Store

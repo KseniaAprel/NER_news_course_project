@@ -1,0 +1,15 @@
+train:
+  dataset_name: NEREL
+  dataset_version: NEREL-v1.0
+  seed: 42
+  validation_size: 0.10
+  max_length: 256
+  batch_size: 8
+  epochs: 3
+  learning_rate: 0.00002
+  base_model: cointegrated/rubert-tiny2
+
+inference:
+  provider: natasha
+  model_version: natasha-1.0.0
+  max_text_length: 20000

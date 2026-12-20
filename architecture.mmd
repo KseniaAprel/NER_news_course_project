@@ -1,0 +1,11 @@
+flowchart TD
+    A[NEREL-v1.0 BRAT .txt/.ann] --> B[Чтение и фильтрация классов]
+    B --> C[raw-v1: исходные документы]
+    C --> D[flat-v1: удаление пересечений и уплощение]
+    D --> E[Train / Validation / Test]
+    E --> F[Сравнение spaCy, Natasha, RuBERT-tiny-news, RuBERT-tiny2]
+    F --> G[Exact-span Precision / Recall / F1]
+    G --> H[Выбор Natasha по максимальному F1]
+    H --> I[FastAPI inference service]
+    I --> J[Docker image]
+    J --> K[/health, /predict, /docs]
