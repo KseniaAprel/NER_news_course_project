@@ -1,9 +1,9 @@
 """Download NEREL and build deterministic raw/flat dataset snapshots with SHA-256."""
 from pathlib import Path
-import hashlib, json, urllib.request, zipfile
+import hashlib, json, urllib.request, zipfile, shutil
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-URL = "https://github.com/nerel-ds/NEREL/archive/refs/heads/master.zip"
+URL = "https://github.com/nerel-ds/NEREL/archive/8f07d3e410f322d5dbf6b68b13fbf4a4aa077fe9.zip"
 TARGET_TYPES = {"PERSON":"PER", "ORGANIZATION":"ORG", "DATE":"DATE", "CITY":"LOC", "COUNTRY":"LOC", "LOCATION":"LOC", "STATE_OR_PROV":"LOC", "DISTRICT":"LOC", "FACILITY":"LOC"}
 
 def sha256(path: Path) -> str:
@@ -40,9 +40,9 @@ def write_jsonl(path, records):
         for row in records: f.write(json.dumps(row,ensure_ascii=False,sort_keys=True)+"\n")
 
 def main():
-    DATA.mkdir(exist_ok=True); archive=DATA/"nerel-master.zip"
+    DATA.mkdir(exist_ok=True); archive=DATA/"nerel-pinned.zip"
     if not archive.exists(): urllib.request.urlretrieve(URL,archive)
-    extract=DATA/"source"; extract.mkdir(exist_ok=True)
+    extract=DATA/"source"; shutil.rmtree(extract, ignore_errors=True); extract.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive) as zf: zf.extractall(extract)
     roots=list(extract.rglob("NEREL-v1.0"))
     if not roots: raise FileNotFoundError("NEREL-v1.0 не найден в архиве")
@@ -57,7 +57,7 @@ def main():
       "raw_v1":{"path":raw_path.name,"sha256":sha256(raw_path),"documents":len(raw)},
       "flat_v1":{"path":flat_path.name,"sha256":sha256(flat_path),"documents":len(flat),"preprocessing":"target class mapping; discard discontinuous spans; keep longest non-overlapping spans"},
       "train_documents":len(train),"test_documents":len(test),
-      "note":"Original notebook downloads moving master branch. Pin upstream commit SHA before final submission."}
+      "note":"Dataset downloaded from pinned upstream commit 8f07d3e410f322d5dbf6b68b13fbf4a4aa077fe9. Original notebook results were not rerun from this snapshot."}
     (DATA/"dataset_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
