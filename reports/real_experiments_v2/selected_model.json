@@ -1,0 +1,31 @@
+{
+  "selected_model": "Natasha",
+  "selection_source": "validation exact-span micro F1",
+  "test_used_for_selection": false,
+  "dataset_version": "processed-v1",
+  "validation_metrics": {
+    "precision": 0.7831858407079646,
+    "recall": 0.5949579831932773,
+    "f1": 0.6762177650429799,
+    "tp": 1416,
+    "fp": 392,
+    "fn": 964
+  },
+  "test_metrics": {
+    "precision": 0.7554296506137866,
+    "recall": 0.5932517612161661,
+    "f1": 0.6645898234683281,
+    "tp": 1600,
+    "fp": 518,
+    "fn": 1097
+  },
+  "artifact_type": "runtime-library-specification",
+  "model_package": "natasha",
+  "model_package_version": "1.6.0",
+  "components": [
+    "Segmenter",
+    "NewsEmbedding",
+    "NewsNERTagger"
+  ],
+  "weights_note": "Natasha is used as a runtime library package. No separate project weight file was trained or saved."
+}

@@ -1,0 +1,36 @@
+schema: '2.0'
+stages:
+  prepare_dataset:
+    cmd: python scripts/prepare_dataset.py --seed 42 --validation-size 0.1
+    deps:
+    - path: data/source/
+      hash: md5
+      md5: 780d21dab5228392a38eccb556632d16.dir
+      size: 15896645
+      nfiles: 3736
+    - path: scripts/prepare_dataset.py
+      hash: md5
+      md5: 860d92cdf018e38309b9efca72c2865a
+      size: 8732
+    params:
+      configs/config.yaml:
+        train.seed: 42
+        train.validation_size: 0.1
+    outs:
+    - path: data/dataset_manifest.json
+      hash: md5
+      md5: 6cde6368d66cd5c60189b273f0d7a1a4
+      size: 183410
+    - path: data/flat_v1.jsonl
+      hash: md5
+      md5: 39aedb3e2a416d0ac947f2091e70dc6e
+      size: 4471067
+    - path: data/processed_v1/
+      hash: md5
+      md5: 21d31404f595f06c98aac3294f023896.dir
+      size: 4458000
+      nfiles: 4
+    - path: data/raw_v1.jsonl
+      hash: md5
+      md5: 13e86ffa4709c77cd20dc452365eb67a
+      size: 4693699

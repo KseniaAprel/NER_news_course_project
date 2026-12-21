@@ -1,0 +1,153 @@
+{
+  "experiment": "NEREL-news-entity-recognition-v2",
+  "seed": 42,
+  "dataset_manifest": {
+    "dataset": "NEREL",
+    "dataset_version": "NEREL-v1.0",
+    "prepared_version": "processed-v1",
+    "source_commit": "8f07d3e410f322d5dbf6b68b13fbf4a4aa077fe9",
+    "preprocessing": {
+      "target_types": {
+        "PERSON": "PER",
+        "ORGANIZATION": "ORG",
+        "DATE": "DATE",
+        "CITY": "LOC",
+        "COUNTRY": "LOC",
+        "LOCATION": "LOC",
+        "STATE_OR_PROV": "LOC",
+        "DISTRICT": "LOC",
+        "FACILITY": "LOC"
+      },
+      "discontinuous_spans": "excluded",
+      "overlap_resolution": "keep longest span, then earliest start",
+      "label_schema": [
+        "PER",
+        "ORG",
+        "LOC",
+        "DATE"
+      ]
+    },
+    "split": {
+      "seed": 42,
+      "validation_size": 0.1,
+      "algorithm": "random.shuffle with random.Random(seed)",
+      "official_test": true
+    },
+    "splits": {
+      "train": {
+        "documents": 671,
+        "label_counts": {
+          "DATE": 3400,
+          "LOC": 4648,
+          "ORG": 4301,
+          "PER": 6764
+        }
+      },
+      "validation": {
+        "documents": 75,
+        "label_counts": {
+          "DATE": 441,
+          "LOC": 569,
+          "ORG": 585,
+          "PER": 785
+        }
+      },
+      "test": {
+        "documents": 93,
+        "label_counts": {
+          "DATE": 518,
+          "LOC": 699,
+          "ORG": 552,
+          "PER": 928
+        }
+      }
+    },
+    "files": {
+      "train": {
+        "path": "processed_v1\\train.jsonl",
+        "sha256": "ea96db6546e60a9d0ecd6c3265d1bc2543df6d4736079138f51fc9aee2d92464"
+      },
+      "validation": {
+        "path": "processed_v1\\validation.jsonl",
+        "sha256": "e749aab13f0c735e666789de8305e004da5c360e75a96eab77ead5ff8571f45e"
+      },
+      "test": {
+        "path": "processed_v1\\test.jsonl",
+        "sha256": "20c41f3f1d659252660d22f2cfff132e5bdb2a73071cd7cc74649040ee57a308"
+      }
+    },
+    "disjointness": {
+      "train_validation_overlap": 0,
+      "train_test_overlap": 0,
+      "validation_test_overlap": 0
+    }
+  },
+  "selection": {
+    "criterion": "highest exact-span micro F1 on validation",
+    "selected_model": "Natasha",
+    "test_used_for_selection": false
+  },
+  "validation": {
+    "Natasha": {
+      "precision": 0.7831858407079646,
+      "recall": 0.5949579831932773,
+      "f1": 0.6762177650429799,
+      "tp": 1416,
+      "fp": 392,
+      "fn": 964
+    },
+    "RuBERT-tiny-news": {
+      "precision": 0.5055986218776917,
+      "recall": 0.49327731092436977,
+      "f1": 0.49936197362824336,
+      "tp": 1174,
+      "fp": 1148,
+      "fn": 1206
+    },
+    "RuBERT-tiny2-finetuned": {
+      "precision": 0.5931968066643527,
+      "recall": 0.7180672268907563,
+      "f1": 0.6496863714122791,
+      "tp": 1709,
+      "fp": 1172,
+      "fn": 671
+    }
+  },
+  "test": {
+    "Natasha": {
+      "precision": 0.7554296506137866,
+      "recall": 0.5932517612161661,
+      "f1": 0.6645898234683281,
+      "tp": 1600,
+      "fp": 518,
+      "fn": 1097
+    },
+    "RuBERT-tiny-news": {
+      "precision": 0.4696652719665272,
+      "recall": 0.4994438264738598,
+      "f1": 0.4840970350404313,
+      "tp": 1347,
+      "fp": 1521,
+      "fn": 1350
+    },
+    "RuBERT-tiny2-finetuned": {
+      "precision": 0.5813600485731634,
+      "recall": 0.7100482017055988,
+      "f1": 0.6392922717409447,
+      "tp": 1915,
+      "fp": 1379,
+      "fn": 782
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "natasha": "1.6.0"
+  },
+  "model_versions": {
+    "Natasha": "natasha library",
+    "RuBERT-tiny-news": "r1char9/ner-rubert-tiny-news",
+    "RuBERT-tiny2-finetuned": "cointegrated/rubert-tiny2"
+  }
+}

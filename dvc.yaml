@@ -1,0 +1,18 @@
+vars:
+  - configs/config.yaml
+
+stages:
+  prepare_dataset:
+    cmd: python scripts/prepare_dataset.py --seed ${train.seed} --validation-size ${train.validation_size}
+    deps:
+      - data/source/
+      - scripts/prepare_dataset.py
+    params:
+      - configs/config.yaml:
+          - train.seed
+          - train.validation_size
+    outs:
+      - data/raw_v1.jsonl
+      - data/flat_v1.jsonl
+      - data/processed_v1/
+      - data/dataset_manifest.json
